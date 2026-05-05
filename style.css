@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08), transparent);
+    animation: moveBg 8s linear infinite;
+}
+
+@keyframes moveBg {
+    0% { transform: translate(-10%, -10%) rotate(0deg); }
+    100% { transform: translate(-10%, -10%) rotate(360deg); }
+}
+
+.container {
+    perspective: 1000px;
+}
+
+.card {
+    width: 350px;
+    padding: 30px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transform-style: preserve-3d;
+    animation: floatCard 4s ease-in-out infinite;
+    color: white;
+}
+
+@keyframes floatCard {
+    0%,100% { transform: rotateY(0deg) translateY(0); }
+    50% { transform: rotateY(8deg) translateY(-10px); }
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+}
+
+.otp-box {
+    display: flex;
+    gap: 8px;
+}
+
+.otp-box input {
+    flex: 1;
+}
+
+.otp-btn {
+    padding: 10px;
+    border: none;
+    background: orange;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #00c6ff;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #0072ff;
+    transform: scale(1.05);
+}
+
+hr {
+    margin: 20px 0;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+#otpMessage {
+    text-align: center;
+    margin-top: 10px;
+    color: yellow;
+    font-weight: bold;
+}
+
+/* Mobile Responsive */
+@media(max-width: 400px) {
+    .card {
+        width: 90%;
+    }
+
+    .otp-box {
+        flex-direction: column;
+    }
+}
